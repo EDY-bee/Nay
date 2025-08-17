@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia ❤</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .window {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(147, 112, 219, 0.15) 0%, rgba(186, 85, 211, 0.15) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(147, 112, 219, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .window.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .window.prev {
+            transform: translateX(-100%);
+        }
+
+        .window h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        .window h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .window p {
+            font-size: 1.2rem;
+            color: white;
+            max-width: 600px;
+            line-height: 1.8;
+            margin: 1rem 0;
+            opacity: 0.95;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #8a2be2, #9370db);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 2rem;
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(138, 43, 226, 0.4);
+            background: linear-gradient(45deg, #9370db, #8a2be2);
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 192, 203, 0.6);
+            font-size: 20px;
+            animation: floatHearts 6s linear infinite;
+        }
+
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 2px 2px 8px rgba(0,0,0,0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+            100% {
+                text-shadow: 2px 2px 8px rgba(0,0,0,0.5), 0 0 30px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 2rem 0;
+        }
+
+        .photo-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, rgba(147, 112, 219, 0.3), rgba(186, 85, 211, 0.3));
+        }
+
+        .photo-container:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        .memory-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .photo-caption {
+            padding: 10px;
+            color: white;
+            text-align: center;
+            font-size: 0.9rem;
+            background: linear-gradient(45deg, rgba(147, 112, 219, 0.8), rgba(186, 85, 211, 0.8));
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .photo-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, rgba(147, 112, 219, 0.3), rgba(186, 85, 211, 0.3));
+            border: 2px dashed rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+        }
+
+        .photo-placeholder:hover {
+            background: linear-gradient(45deg, rgba(147, 112, 219, 0.5), rgba(186, 85, 211, 0.5));
+            transform: scale(1.05);
+            border-color: white;
+        }
+
+        .music-note {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            animation: musicPulse 2s ease-in-out infinite;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .romantic-quote {
+            font-style: italic;
+            color: #f0f0f0;
+            font-size: 1.1rem;
+            margin: 1.5rem 0;
+            position: relative;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .romantic-quote::before,
+        .romantic-quote::after {
+            content: '"';
+            font-size: 2rem;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .window-counter {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .final-window {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.2) 0%, rgba(147, 112, 219, 0.2) 100%);
+        }
+
+        .final-window h1 {
+            color: #ff69b4;
+            font-size: 5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6), 0 0 30px rgba(255, 105, 180, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts" id="hearts"></div>
+        
+        <!-- Ventana 1: Bienvenida -->
+        <div class="window active" data-window="1">
+            <div class="window-counter">1 / 8</div>
+            <h1>💜 Bienvenida a Nuestra Historia 💜</h1>
+            <p>Mi amor, esto lo hise con mucho amor para ti...</p>
+            <p>espero que te guste llevo algo de tiempo haciendolo jaja Te Amo💕</p>
+            <div class="romantic-quote">El amor verdadero no tiene final...</div>
+            <button class="next-btn" onclick="nextWindow()">Comenzar ❤</button>
+        </div>
+
+        <!-- Ventana 2: Cómo nos conocimos -->
+        <div class="window" data-window="2">
+            <div class="window-counter">2 / 8</div>
+            <div class="music-note">🎵</div>
+            <h2>🌟 El Día que Nuestros Caminos se Cruzaron 🌟</h2>
+            <p>Recuerdo perfectamente el dia cuando te vi por primera vez...</p>
+            <p>Fue un dia en el cual vi una niña muy muy hermosa en el patio de la prepa cuando estaban los de la escolta ahy la cual me gusto y despues me puse a investigar quien era JAJAJA la veia sin que ella se diera cuenta hasta que encontre su numero de telefono n unos documentos jsjs le mande mensaje y empesamos en las moches ah hablar por telefono para que se me fuera la pena segun jaja y asi seguimos hasta que un dia yo etaba ahy solo y ella paso y me hablo ese fue uno de los dias mas bonitos porque yo no supe que desir y asi seguimos conforme paso el tiempo</p>
+            <p>Te encontre cuando menos esperaba y en el momento perfecto.</p>
+            <div class="romantic-quote">A veces las mejores cosas llegan cuando menos las esperas</div>
+            <button class="next-btn" onclick="nextWindow()">Continuar la Historia 💫</button>
+        </div>
+
+        <!-- Ventana 3: Cómo se hicieron novios -->
+        <div class="window" data-window="3">
+            <div class="window-counter">3 / 8</div>
+            <h2>💕 El Momento En El que Decidimos Ser Uno 💕</h2>
+            <p>El dia en el que comenzo esta historia💝</p>
+            <p>Fue gracioso ya que tuve que pedirle permiso a la sub directora para poder sacarte ese dia pero y aun mas porque ami me daba pena desirtelo y jaja por eso lo escribi en el papel del pinguino y en el ramo venia tambien JAJA y tu "y tu no me lo vas a desir" jaja y pues te lo dije con mucha pena pero ese "si" fue una de las cosas mas bonitas que me ah pasado ,tampoco voy a olvidar las escaleras de esa escuela lugar donde fue nuesttro primer beso en el cual te fuiste corrindo despues del beso y yo me fui muy feliz a la escuela. </p>
+            <p>Desde ese momento supe que contigo había encontrado mi hogar, mi paz y mi felicidad .</p>
+            <div class="romantic-quote">Ser tu novio es el título más hermoso que he tenido</div>
+            <button class="next-btn" onclick="nextWindow()">Nuestros Momentos Especiales 📸</button>
+        </div>
+
+        <!-- Ventana 4: Momentos (Fotos) -->
+        <div class="window" data-window="4">
+            <div class="window-counter">4 / 8</div>
+            <h2>📷 Algunos De Nuestros Momentos 📷</h2>
+            <p>Cada fotografía cuenta una historia...</p>
+            <div class="photo-gallery">
+                <div class="photo-container">
+                    <img src="1.jpg" alt="N" class="memory-photo">
+                    <div class="photo-caption"> ❤</div>
+                </div>
+                <div class="photo-container">
+                    <img src="2.jpg" alt="N" class="memory-photo">
+                    <div class="photo-caption">💕</div>
+                </div>
+                <div class="photo-container">
+                    <img src="4.jpg" alt="N" class="memory-photo">
+                    <div class="photo-caption">❤</div>
+                </div>
+                <div class="photo-container">
+                    <img src="3.jpg" alt="Día especial" class="memory-photo">
+                    <div class="photo-caption"> 💕</div>
+                </div>
+                <div class="photo-container">
+                    <img src="5.jpg" alt="Día especial" class="memory-photo">
+                    <div class="photo-caption"> ❤
+                    </div>
+                </div>
+                <div class="photo-container">
+                    <img src="6.jpg" alt="Día especial" class="memory-photo">
+                    <div class="photo-caption">JAJAJA💕</div>
+                </div>
+            </div>
+            <button class="next-btn" onclick="nextWindow()">¿Por qué te elegí? 💜</button>
+        </div>
+
+        <!-- Ventana 5: Por qué la elegí -->
+        <div class="window" data-window="5">
+            <div class="window-counter">5 / 8</div>
+            <h2>💎 Por Qué Eres Mi Elección Perfecta 💎</h2>
+            <p>De todas las personas en este mundo, mi corazón te eligió a ti...</p>
+            <p>Porque tienes unos ojos hermosos </p>
+            <p>Porque eres fuerte cuando necesitas serlo, tierna cuando yo lo necesito, y perfecta en todo momento</p>
+            <p>Porque contigo he descubierto qué significa amar de verdad y ser correspondido de la misma manera.</p>
+            <div class="romantic-quote">No te elegí solo una vez, te elijo cada día</div>
+            <button class="next-btn" onclick="nextWindow()">Nuestros Sueños ✨</button>
+        </div>
+
+        <!-- Ventana 6: Nuestros sueños -->
+        <div class="window" data-window="6">
+            <div class="window-counter">6 / 8</div>
+            <h2>🌟 Los Sueños que Construiremos Juntos 🌟</h2>
+            <p>un futuro lleno de aventuras por vivir, metas por alcanzar y sueños por cumplir...</p>
+            <p>construir una bonita familia</p>
+            <p>Construir un hogar lleno de amor, risas y momentos hermosos que recordaremos cuando seamos viejitos.</p>
+            <p>Crecer juntos, apoyarnos en cada paso y celebrar cada logro </p>
+            <p> tener un consultorio cuando los dos seamos doctores y habra fotos nuestras y de nuestros hijos. </p>
+            <div class="romantic-quote">Los mejores sueños son los que se sueñan despierto... contigo</div>
+            <button class="next-btn" onclick="nextWindow()">Lo que Amas de Mí 🥰</button>
+        </div>
+
+        <!-- Ventana 7: Lo que amas de ella -->
+        <div class="window" data-window="7">
+            <div class="window-counter">7 / 8</div>
+            <h2>🌸 Todo lo que Amo de Ti 🌸</h2>
+            <p>Amo que tienes muchos sueños por cumplir y siempre luchas por cumplirlos</p>
+            <p>Amo cómo me cuidas, cómo me escuchas cuando necesito desahogarme...</p>
+            <p>Amo tu risa , tu forma de ver la vida siempre con optimismo...</p>
+            <p>Amo cómo me haces sentir especial cada día, como si fuera una las persona más importantes de tu mundo.</p>
+            <p>Amo que seas tan auténtica, tan única, tan perfectamente tú.</p>
+            <div class="romantic-quote">Podría escribir mil páginas y no terminaría de enumerar todo lo que amo de ti</div>
+            <button class="next-btn" onclick="nextWindow()">Mensaje Final 💝</button>
+        </div>
+
+        <!-- Ventana 8: Mensaje final -->
+        <div class="window final-window" data-window="8">
+            <div class="window-counter">8 / 8</div>
+            <h1>💕"Somos Uno"💕</h1>
+            <p>No es un ojalá duremos toda la vida. Sino es...
+
+Vamos a cuidarnos, entendernos, mejorar, crecer, aprender, reír, hablar, perdonar, abrazar, escuchar, luchar, esforzarnos, emocionarnos, enamorarnos, estar en las buenas y en las malas, todo de corazón para que esto dure toda la vida, porque los dos somos uno, en esta vida y la otra, juntos para siempre o el resto que me permitas estar a tu lado.
+
+Te amo💝</p>
+            <div class="romantic-quote" style="color: #ffb6c1; text-shadow: 2px 2px 4px rgba(0,0,0,0.6);">Te amo más de lo que las palabras pueden expresar</div>
+            <button class="next-btn" onclick="restart()" style="background: linear-gradient(45deg, #ff1493, #ff69b4);">Revivir Nuestra Historia 💖</button>
+        </div>
+    </div>
+
+    <script>
+        let currentWindow = 1;
+        const totalWindows = 8;
+        let musicStarted = false;
+
+        // Función para crear corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Crear corazones cada 2 segundos
+        setInterval(createHeart, 1000);
+
+        function nextWindow() {
+            // Iniciar música en la segunda ventana
+            if (currentWindow === 1 && !musicStarted) {
+                startMusic();
+                musicStarted = true;
+            }
+
+            if (currentWindow < totalWindows) {
+                const current = document.querySelector(`.window[data-window="${currentWindow}"]`);
+                current.classList.remove('active');
+                current.classList.add('prev');
+
+                currentWindow++;
+                const next = document.querySelector(`.window[data-window="${currentWindow}"]`);
+                next.classList.add('active');
+
+                // Efecto de corazones extra en momentos especiales
+                if (currentWindow === 4 || currentWindow === 8) {
+                    for (let i = 0; i < 10; i++) {
+                        setTimeout(createHeart, i * 200);
+                    }
+                }
+            }
+        }
+
+        function restart() {
+            // Ocultar ventana actual
+            const current = document.querySelector(`.window[data-window="${currentWindow}"]`);
+            current.classList.remove('active');
+
+            // Reiniciar todas las ventanas
+            document.querySelectorAll('.window').forEach(window => {
+                window.classList.remove('active', 'prev');
+            });
+
+            // Mostrar primera ventana
+            currentWindow = 1;
+            document.querySelector('.window[data-window="1"]').classList.add('active');
+        }
+
+        function startMusic() {
+            // Nota: Para añadir música real, descomenta y personaliza esta parte
+            
+            const audio = new Audio('ESO_Y_MAS.mp3');
+            audio.loop = true;
+            audio.volume = 0.3;
+            audio.play().catch(error => {
+                console.log('La música necesita interacción del usuario para reproducirse');
+            });
+            
+            
+            // Efecto visual de música
+            document.querySelector('.music-note').style.display = 'block';
+        }
+
+        // Efectos adicionales al cargar
+        window.addEventListener('load', () => {
+            // Crear algunos corazones iniciales
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createHeart, i * 1000);
+            }
+        });
+
+        // Atajo de teclado para navegar (opcional)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentWindow < totalWindows) {
+                    nextWindow();
+                } else {
+                    restart();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
